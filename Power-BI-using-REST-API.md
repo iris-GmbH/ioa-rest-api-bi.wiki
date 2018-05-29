@@ -137,4 +137,4 @@ When all shaping is sone, the changes are applied by hitting the _Close & Apply_
 
 At this time the data is ready for building any kind of reports. This is where our expertise ends, but here is short preview of a stacked chart showing the departures (y-axis) together with the number of boardings (x-axis).
 
-![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/report.jpg)
+![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/report.JPG)
