@@ -129,7 +129,7 @@ The remaining column _VEHICLES.VEHICLE.stops.stop.apcData.Element:Text_ can be r
 
 ![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/remove-column.jpg)
 
-When all shaping is sone, the changes are applied by hitting the _Close & Apply_ button, located at the very left top of the window.
+When all shaping is done, the changes are applied by hitting the _Close & Apply_ button, located at the very left top of the window.
 
 ![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/close.jpg)
 
