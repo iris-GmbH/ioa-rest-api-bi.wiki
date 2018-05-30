@@ -42,7 +42,7 @@ For handling authorization and selecting XML as desired data format, there are t
 1. Data format: Add a new parameter in the section _HTTP request header parameters (optional)_ and choose _Accept_ from the predefined list on the left. Type _application/xml_ as value into the other field.
 2. Authorization: Please generate a base64 authorization code using your username and password. Here is a [link to a website](https://www.blitter.se/utils/basic-authentication-header-generator/) doing this job for you. You just need to copy the basic authentication header back to Power BI into a new Request parameter field. The type of parameter is _Authorization_ and can be selected from the predefined list as well.
 
-Once all settings for the data source are done, hit the _OK_ button to proceed.
+Once all settings for the data source are done, hit the _OK_ button to proceed. If you receive an HTTP 404 error message (Not Found), then there is propably no data available for the operation date that was put into the request.
 
 ### Shaping the data
 
