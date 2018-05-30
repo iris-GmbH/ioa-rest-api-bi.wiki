@@ -28,7 +28,7 @@ At first please open the _Web_ dialog to setup the data source.
 
 It is required to open the _Advanced_ mode of the dialog, especially for entering credentials and content-type. At first you are going to enter the URL. Please copy the sample URL from below and replace _demoOperator_ by the unique operator identifier that was specified for your project. A valid URL also requires a unique vehicle identifier and an operation date reflecting the calendar day for which data shall be retrieved. Please replace both values by the ones specified for your project.
 ```sh
-https://api.irmaonair.com/services/REST/apc/v1/r6/stops/demoOperator?vehicleId=someVehicleId&opdate=2018-04-02
+https://api.irmaonair.com/services/REST/apc/v1/r6/stops/demoOperator?vehicleId=demoVeh&opdate=2018-04-02
 ```
 
 Please put your URL into the _URL parts_ text fields of the _From Web_ dialog. For readability reasons the URL is split into several parts in the tutorial.
