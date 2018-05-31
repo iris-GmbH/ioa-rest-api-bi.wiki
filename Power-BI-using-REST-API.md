@@ -78,7 +78,7 @@ These fields are
 - vehicleId
 
 The fields operator, time and vehicleId contain actual values from the datasource. Only the stops column is another abstraction of a list structure, which needs to be expanded, too. 
-Please repeat the procedure of expanding columns two more times for those columns containing the APC data and all other columns where you still see the little expansion button. At the end all columns have to be expanded to work with the full variety of data provided by the IRMA onAir REST-API.
+**Please repeat the procedure of expanding columns two more times for those columns containing the APC data and all other columns where you still see the little expansion button.** At the end all columns have to be expanded to work with the full variety of data provided by the IRMA onAir REST-API.
 
 ### Check all datatypes
 
