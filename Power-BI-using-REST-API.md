@@ -77,25 +77,8 @@ These fields are
 - stops
 - vehicleId
 
-The fields operator, time and vehicleId contain actual values from the datasource. Only the stops column is another abstraction of a list structure, which needs to be expanded, too.
-
-![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/load-stage-5.jpg)
-
-Please confirm to expand stops column.
-
-![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/load-stage-6.jpg)
-
-The column name has changed from _STOPS_ to _STOPS.STOP_
-
-Another expansion of the _STOPS.STOP_ column will reveal all other missing columns.
-
-![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/load-stage-7.jpg)
-
-Please confirm to expand the column.
-
-![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/load-stage-8.jpg)
-
-Please repeat the procedure of expanding columns for the columns containing the APC data and all other columns where you still see the little expansion button. At the end all columns have to be expanded to work with the full variety of data provided by the IRMA onAir REST-API.
+The fields operator, time and vehicleId contain actual values from the datasource. Only the stops column is another abstraction of a list structure, which needs to be expanded, too. 
+Please repeat the procedure of expanding columns two more times for those columns containing the APC data and all other columns where you still see the little expansion button. At the end all columns have to be expanded to work with the full variety of data provided by the IRMA onAir REST-API.
 
 ### Check all datatypes
 
