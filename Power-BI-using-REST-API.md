@@ -2,7 +2,7 @@
 
 This tutorial is about using the REST-API for retrieval of Automatic Passenger Counting Data together with Power BI Desktop from Microsoft. Connecting to the REST-API allows you to pull actual Stops data from your fleet into the Power BI backend. The Stops data is consisting of geolocations, time information and of course APC data as the number of passengers boarded and alighted. 
 
-You will learn how to pull data from the REST-API by providing a **Vehicle Identifier** and an **Operation Date**. Part II of the tutorial is all about gathering the complete dataset of your fleet across a custom time range.
+You will learn how to pull data from the REST-API by providing a vehicle identifier and an operation date. This approach is good for loading **new data on a daily basis** into a production system.  [Part II of the tutorial](https://github.com/iris-GmbH/ioa-rest-api-bi/wiki/Use-the-REST-API-with-Power-BI-Part-II) is all about gathering the complete dataset of your fleet across a custom time range for doing **one-time static analysis**.
 
 # Prerequisites
 
