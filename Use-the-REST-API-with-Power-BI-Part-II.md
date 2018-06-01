@@ -19,8 +19,10 @@ Please examine the following query written in the Power BI query language _M_. Y
 ```sh
 = (opdate as text) =>
     let
-        Source = Xml.Tables(Web.Contents("https://api.irmaonair.com/services/REST/apc/v1/r6/stops/demoOperator?
-        &opdate="&opdate&"", [Headers=[Accept="application/xml", Authorization="Basic someBase64String"]]))
+        Source = Xml.Tables(Web.Contents("https://api.irmaonair.com/
+        services/REST/apc/v1/r6/stops/demoOperator?&opdate="&opdate&"",
+        [Headers=[Accept="application/xml", 
+        Authorization="Basic someBase64String"]]))
     in
         Source
 ```
