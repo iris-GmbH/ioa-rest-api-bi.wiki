@@ -98,7 +98,7 @@ If the table is containing HTTP 404 errors, then those records shall be removed 
 
 ### Unfolding APC Data
 
-When all error records are removed, you can start to unfold the APC data. This is done as previously described in the [first part of tutorial](https://github.com/iris-GmbH/ioa-rest-api-bi/wiki/Power-BI-using-REST-API). If you haven't read that one, here is short explanation how to do it. At the header of the new custom column there is a small icon showing two arrows that is used for expanding columns. The underlying XML structure will be transformed into a column structure.
+When all error records are removed, you can start to unfold the APC data. This is done as previously described in the [first part of tutorial](https://github.com/iris-GmbH/ioa-rest-api-bi/wiki/Use-the-REST-API-with-Power-BI-Part-I). If you haven't read that one, here is short explanation how to do it. At the header of the new custom column there is a small icon showing two arrows that is used for expanding columns. The underlying XML structure will be transformed into a column structure.
 
 ![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/unfold.jpg)
 
