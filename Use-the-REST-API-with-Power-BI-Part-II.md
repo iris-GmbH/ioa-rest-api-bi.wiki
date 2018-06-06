@@ -50,9 +50,40 @@ After hitting _enter_ you will notice that Power BI has created a list of operat
 
 ![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/dates.jpg)
 
-The _apiccall_ function requires a date format of the typ _yyyy-mm-dd_. Therfore the date format in the existing dates table has to be converted within three steps:
+The _apiccall_ function requires a date format of the typ _yyyy-mm-dd_. Therefore the date format in the existing dates table has to be converted within three steps:
 
-* split Column1 into three different columns containing the date, month and year
+* split Column1 into three different columns containing date, month and year
 * reorder those columns to year, month and date
-* merge those columns to and add a hyphen
+* merge those columns and add a hyphen as separator while merging
 
+### Split column
+
+Please mark the current column _Column1_ and hit _Split Column_/_By Delimiter_. Choose a dot "." as custom delimiter and press Ok. There will be three colunmns if the action completed successfully.
+
+![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/split.jpg)
+
+### Reorder Columns
+
+Change the order of the columns by dragging & dropping the column header. make sure the _year_ column is followed by the _month_ column which is followed by the _day_column_.
+
+![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/reorder.jpg)
+
+### Merge columns
+
+Merge the three existing columns by marking them all simultaneously and by right-clicking on _Merge Columns_. Make sure you merge those columns by using a hyphen "-" as custom delimiter.
+
+![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/merge.jpg)
+
+![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/merged.jpg)
+
+## Loading and Shaping Data
+
+For loading the APC data from IRMA onAir API you can add a new custom column by hitting the _Custom Column_ ribbon from the _AddColumn_ tab. The following example line of code shows how the _apicall_ function is invoked for filling the new column with APC data.
+
+~~~sh
+apicall([Merged])
+~~~
+
+The fomula shall be entered into _Custom column formula_ field as shown below.
+
+![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/addcolumn.jpg)
