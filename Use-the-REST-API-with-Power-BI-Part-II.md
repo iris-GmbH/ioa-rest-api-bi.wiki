@@ -19,11 +19,40 @@ Please examine the following query written in the Power BI query language _M_. Y
 ```sh
 = (opdate as text) =>
     let
-        Source = Xml.Tables(Web.Contents("https://api.irmaonair.com/
-        services/REST/apc/v1/r6/stops/demoOperator?&opdate="&opdate&"",
-        [Headers=[Accept="application/xml", Authorization="Basic someBase64String"]]))
+        Source = (opdate as text) =>
+        let
+            Source = Xml.Tables(Web.Contents("https://api.irmaonair.com/services/REST/apc/v1/r6/stops/evag?opdate="&opdate&"",[Headers=[Accept="application/xml", Authorization="Basic aXJ*************"]]))
+        in
+            Source
     in
         Source
 ```
 
-To be continued soon...
+Please enter the adjusted query into the text field and press _Enter_. The dialog will slightly change allowing you to invoke the function with an _opdate_ as a parameter. To validate your query, try to invoke the function with a valid operation date of the form _yyyy-mm-dd_ and rename it to _apicall_ or something similar. Once created, you can edit the function by right-clicking on the function name at the left side bar and selecting _Advanced Editor_.
+
+![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/function.jpg)
+
+In the following section the _apicall_ function will be reused by applying various operation dates from a predefined time range. The time range covers all the data that is to be loaded into Power BI for further processing and depends on how much data you would like to prcess.
+
+## Setup time range
+
+For gathering data from the IRMA onAir API Power Bi will loop over the dates of the time range and invoke the _apicall_ function for each operation date. In this tutorial we will work with the data of 2018, that means from 2018-01-01 until 2018-12-31.
+
+For creating those single dates with Power BI open the blank query dialog and enter the following expression. You might adapt the expression to your needs, if the time range differs in your context.
+
+~~~sh
+= List.Dates(#date(2018, 1, 1),365, #duration(1, 1, 0, 0))
+~~~
+
+After hitting _enter_ you will notice that Power BI has created a list of operation dates as a list. The list can be converted to a table structure by clicking on the _To table_ ribbon at the upper left side of the ribbon bar.
+
+![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/totable.jpg)
+
+![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/dates.jpg)
+
+The _apiccall_ function requires a date format of the typ _yyyy-mm-dd_. Therfore the date format in the existing dates table has to be converted within three steps:
+
+* split Column1 into three different columns containing the date, month and year
+* reorder those columns to year, month and date
+* merge those columns to and add a hyphen
+
