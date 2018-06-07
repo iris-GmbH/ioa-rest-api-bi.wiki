@@ -1,16 +1,16 @@
 # Power BI tutorial Part II: Retrieval of large data sets
 
-This tutorial is about the retrieval of large Automatic Passenger Counting data sets from IRMA onAir using the REST-API. The previous tutorial was showing the fundamentals, how to connect to the API and retrieve the APC data from a single vehicle and by chosing an operation date. This time the goal is do prepare a static analysis using all data available.
+This tutorial is about the retrieval of large Automatic Passenger Counting data sets from IRMA onAir Cloud using the [REST-API](https://www.irmaonair.com/docs/). The previous tutorial was showing the fundamentals, how to connect to the API and retrieve the APC data from a single vehicle and by chosing an operation date. This time the goal is to prepare a static analysis using all data available.
 
 ## Fundamentals
 
-The REST-API provides Automatic Passenger Counting data on a per operation date basis. To gather data for a specific time range, it is required to loop over the given time range and execute one API call per operation date. The data will be put into one large table. The following sections show you how do acheive this goal.
+The REST-API provides Automatic Passenger Counting data on a per operation date basis. To gather data for a specific time range, it is required to loop over the given time range and execute one API call per operation date. The data will be put into one large table. The following sections show you how do achieve this goal.
 
 ## Write a Connect function
 
 At first the API connect will be encapsulated as Power BI function with operation date as parameter. When calling the function throughout the loop, the current operation date will be passed to the new function to retrieve the APC data from that day.
 
-To create the function you can start with a blank query by selecting _blank query_ from the _New Source_ ribbon.
+To create the function you can start with a blank query by selecting _Blank Query_ from the _New Source_ ribbon.
 
 ![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/blankquery.jpg)
 
@@ -21,7 +21,7 @@ Please examine the following query written in the Power BI query language _M_. Y
     let
         Source = (opdate as text) =>
         let
-            Source = Xml.Tables(Web.Contents("https://api.irmaonair.com/services/REST/apc/v1/r6/stops/evag?opdate="&opdate&"",[Headers=[Accept="application/xml", Authorization="Basic aXJ*************"]]))
+            Source = Xml.Tables(Web.Contents("https://api.irmaonair.com/services/REST/apc/v1/r6/stops/demoOperator?opdate="&opdate&"",[Headers=[Accept="application/xml", Authorization="Basic aXJ*************"]]))
         in
             Source
     in
@@ -30,25 +30,25 @@ Please examine the following query written in the Power BI query language _M_. Y
 
 Please enter the adjusted query into the text field and press _Enter_. The dialog will slightly change allowing you to invoke the function with an _opdate_ as a parameter. To validate your query, try to invoke the function with a valid operation date of the form _yyyy-mm-dd_ and rename it to _apicall_ or something similar. Once created, you can edit the function by right-clicking on the function name at the left side bar and selecting _Advanced Editor_.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/function.jpg)
+![Create a function](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/function.jpg)
 
 In the following section the _apicall_ function will be reused by applying various operation dates from a predefined time range. The time range covers all the data that is to be loaded into Power BI for further processing and depends on how much data you would like to prcess.
 
 ## Setup time range
 
-For gathering data from the IRMA onAir API Power Bi will loop over the dates of the time range and invoke the _apicall_ function for each operation date. In this tutorial we will work with the data of 2018, that means from 2018-01-01 until 2018-12-31.
+For gathering data from the IRMA onAir API, Power BI will loop over the dates of the time range and invoke the _apicall_ function for each operation date. In this tutorial we will work with the data of the year 2018, that means from 2018-01-01 until 2018-12-31.
 
-For creating those single dates with Power BI open the blank query dialog and enter the following expression. You might adapt the expression to your needs, if the time range differs in your context.
+For creating those single dates with Power BI, open the _Blank Query_ dialog again and enter the following expression. You might adapt the expression to your needs, if the time range differs in your context.
 
 ~~~sh
 = List.Dates(#date(2018, 1, 1),365, #duration(1, 1, 0, 0))
 ~~~
 
-After hitting _enter_ you will notice that Power BI has created a list of operation dates as a list. The list can be converted to a table structure by clicking on the _To table_ ribbon at the upper left side of the ribbon bar.
+After hitting _Enter_ you will notice that Power BI has created a list of operation dates as a list. The list can be converted to a table structure by clicking on the _To Table_ ribbon at the upper left side of the ribbon bar.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/totable.jpg)
+![To Table](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/totable.jpg)
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/dates.jpg)
+![List of Dates](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/dates.jpg)
 
 The _apiccall_ function requires a date format of the typ _yyyy-mm-dd_. Therefore the date format in the existing dates table has to be converted within three steps:
 
@@ -60,21 +60,23 @@ The _apiccall_ function requires a date format of the typ _yyyy-mm-dd_. Therefor
 
 Please mark the current column _Column1_ and hit _Split Column_/_By Delimiter_. Choose a dot "." as custom delimiter and press Ok. There will be three colunmns if the action completed successfully.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/split.jpg)
+![Split Column](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/split.jpg)
 
 ### Reorder Columns
 
 Change the order of the columns by dragging & dropping the column header. make sure the _year_ column is followed by the _month_ column which is followed by the _day_column_.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/reorder.jpg)
+![Reorder Column](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/reorder.jpg)
 
 ### Merge columns
 
 Merge the three existing columns by marking them all simultaneously and by right-clicking on _Merge Columns_. Make sure you merge those columns by using a hyphen "-" as custom delimiter.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/merge.jpg)
+![Merge Column](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/merge.jpg)
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/merged.jpg)
+![Merge Result](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/merged.jpg)
+
+Please make sure that the data type is not converted by Power BI from _Text_ to something else automatically for any reason. The date format has to be _yyyy-mm-dd_. If that is not case remove the step that is labelled "Changed data type" or similar.
 
 ## Loading and Shaping Data
 
