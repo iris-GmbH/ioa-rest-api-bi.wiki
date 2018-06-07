@@ -86,9 +86,9 @@ For loading the APC data from IRMA onAir API you can add a new custom column by 
 apicall([Merged])
 ~~~
 
-The fomula shall be entered into _Custom column formula_ field as shown below.
+Please note that the term _Merged_ is the name of the already existing column. Change it, if the dates column is named differently in your context. The fomula shall be entered into _Custom column formula_ field as shown below.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/addcolumn.jpg)
+![Add custom column](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/addcolumn.jpg)
 
 There will be a new column available that stores either data of type _Table_ or data of type _Error_. _Table_ data means that the data retrieval via the API was successful. The further steps are showing how the data is revealed. If there are errors, it might be that there is no data available at that day. This kind of behavior is expected. Please check the error message anyway by clicking into an _error_ field for deeper analysis. 
 
@@ -96,20 +96,20 @@ There will be a new column available that stores either data of type _Table_ or 
 
 If the table is containing HTTP 404 errors, then those records shall be removed using the _Remove Errors_ function through right-clicking at the new column.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/remove-errors.jpg)
+![Remove Errors](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/remove-errors.jpg)
 
 ### Unfolding APC Data
 
 When all error records are removed, you can start to unfold the APC data. This is done as previously described in the [first part of tutorial](https://github.com/iris-GmbH/ioa-rest-api-bi/wiki/Use-the-REST-API-with-Power-BI-Part-I). If you haven't read that one, here is short explanation how to do it. At the header of the new custom column there is a small icon showing two arrows that is used for expanding columns. The underlying XML structure will be transformed into a column structure.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/unfold.jpg)
+![Unfold column](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/unfold.jpg)
 
 You are asked to add a few additional columns containing APC data. Please confirm the action and select all columns. When completed, there will be new columns added to the table. Some of them will contain structured data and have to be expanded as well. Please repeat this kind of operation until all columns have been expanded.
 
-![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/unfold-2.jpg)
+![Unfold again](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/unfold-2.jpg)
 
 You can finish loading & shaping data by hitting the _Close & Apply_ button at the very top left of the ribbon bar.
 
 ## Generating reports
 
-At this time the data of the fleet for the specific time range was loaded in to Power BI. You can now start to work with data and create new reports.
+At this time the data of the fleet for the specific time range was loaded into Power BI. You can now start to work with the data and create new reports.
