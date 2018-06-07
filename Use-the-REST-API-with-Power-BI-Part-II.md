@@ -2,6 +2,10 @@
 
 This tutorial is about the retrieval of large Automatic Passenger Counting data sets from IRMA onAir Cloud using the [REST-API](https://www.irmaonair.com/docs/). The previous tutorial was showing the fundamentals, how to connect to the API and retrieve the APC data from a single vehicle and by chosing an operation date. This time the goal is to prepare a static analysis using all data available.
 
+## Quick Start
+
+The Power BI template file containing all single steps explained within this tutorial [can be downloaded from the repo](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/src/power-bi-part-2.pbit).
+
 ## Fundamentals
 
 The REST-API provides Automatic Passenger Counting data on a per operation date basis. To gather data for a specific time range, it is required to loop over the given time range and execute one API call per operation date. The data will be put into one large table. The following sections show you how do achieve this goal.
