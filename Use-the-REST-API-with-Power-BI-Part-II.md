@@ -4,7 +4,7 @@ This tutorial is about the retrieval of large Automatic Passenger Counting data 
 
 ## Quick Start
 
-The Power BI template file containing all single steps explained within this tutorial [can be downloaded from the repo](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/src/power-bi-part-2.pbit).
+The Power BI template file containing all single steps explained within this tutorial [can be downloaded from the repo](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/src/power-bi-part-2.pbit). Make sure you change the _apicall_ function to contain your definition of a **unique operator** and your **credentials**.
 
 ## Fundamentals
 
