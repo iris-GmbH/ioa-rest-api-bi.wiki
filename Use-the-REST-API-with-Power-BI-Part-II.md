@@ -21,15 +21,13 @@ To create the function please hit the _Edit Queries_ button in the ribbon bar. N
 Please examine the following query written in the Power BI query language _M_. You will need to adapt the URL to call the REST-API according to your definitions of the **unique operator identifier** and **API access credentials**.
 
 ```sh
-= (opdate as text) =>
+let apicall=(opdate as text) =>
     let
-        Source = (opdate as text) =>
-        let
-            Source = Xml.Tables(Web.Contents("https://api.irmaonair.com/services/REST/apc/v1/r6/stops/demoOperator?opdate="&opdate&"",[Headers=[Accept="application/xml", Authorization="Basic aXJ*************"]]))
-        in
-            Source
+        Source = Xml.Tables(Web.Contents("https://api.irmaonair.com/services/REST/apc/v1/r6/stops/demoOperator?&opdate="&opdate&"", [Headers=[Accept="application/xml", Authorization="Basic aXJ*************"]]))
     in
         Source
+in
+    apicall
 ```
 
 Please enter the adjusted query into the text field and press _Enter_. The dialog will slightly change allowing you to invoke the function with an _opdate_ as a parameter. To validate your query, try to invoke the function with a valid operation date of the form _yyyy-mm-dd_ and rename it to _apicall_ or something similar. Once created, you can edit the function by right-clicking on the function name at the left side bar and selecting _Advanced Editor_.
