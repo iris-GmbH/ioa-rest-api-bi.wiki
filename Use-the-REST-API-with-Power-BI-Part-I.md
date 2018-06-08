@@ -60,6 +60,10 @@ When the data source was set up correctly, you are asked to load the data into P
 Please select _Edit_ instead of loading the data.
 ![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/load.JPG)
 
+If the dialog slightly differs and _Edit_ is not available in your context, please press _OK_ and convert the data to a table by selecting the _To Table_ button at the very left top of the ribbon bar.
+
+![To Table](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/totable.jpg)
+
 At this time there are only three different columns available which correspond to the three XML values of the outer XML structure of the source file.
 
 ### Expanding columns
@@ -114,12 +118,6 @@ Here is a full list about how the columns are mapped to Power BI data types. Thi
 | VEHICLES.VEHICLE.stops.stop.apcData.apc.catId | _Decimal Number_ |
 | VEHICLES.VEHICLE.stops.stop.apcData.apc.in | _Decimal Number_ |
 | VEHICLES.VEHICLE.stops.stop.apcData.apc.out | _Decimal Number_ |
-
-### Remove unnecessary columns
-
-The remaining column _VEHICLES.VEHICLE.stops.stop.apcData.Element:Text_ can be removed as it does not contain useful information for the Reporting. Removing columns is done by right-clicking on the column name and selecting _Remove_.
-
-![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/remove-column.jpg)
 
 When all shaping is done, the changes are applied by hitting the _Close & Apply_ button, located at the very top left of the window.
 
