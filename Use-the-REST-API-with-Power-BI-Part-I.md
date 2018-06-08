@@ -119,6 +119,8 @@ Here is a full list about how the columns are mapped to Power BI data types. Thi
 | VEHICLES.VEHICLE.stops.stop.apcData.apc.in | _Decimal Number_ |
 | VEHICLES.VEHICLE.stops.stop.apcData.apc.out | _Decimal Number_ |
 
+## Finish Data Shaping
+
 When all shaping is done, the changes are applied by hitting the _Close & Apply_ button, located at the very top left of the window.
 
 ![Get Data](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/close.jpg)
