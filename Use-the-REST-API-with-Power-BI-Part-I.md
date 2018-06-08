@@ -20,6 +20,10 @@ When working with the IRMA onAir REST-API you need to make sure you have the fol
 
 It is recommended to use the latest REST-API version available. This tutorial uses the version v1.6. For further details please have a look at the [API reference documentation](https://www.irmaonair.com/docs/).
 
+# Quick Start
+
+The Power BI template file containing all single steps explained within this tutorial [can be downloaded from the repo](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/src/power-bi-part-1.pbit). Make sure you change the _getdata_ query to contain your definition of a **unique operator**, a **unique vehicle Id** and your **credentials**.
+
 # Loading and Shaping Data
 
 The APC data is loaded into Power BI using the _Web_ import module reachable at the _Get Data_ ribbon. When the data source is set up correctly, you will need to shape the data using the built-in Query Editor. The original data source will not be affected by the changes you make, only the particular view you are working with. Shaping the data means: 
