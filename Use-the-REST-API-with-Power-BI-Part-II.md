@@ -14,7 +14,7 @@ The REST-API provides Automatic Passenger Counting data on a per operation date 
 
 At first the API connect will be encapsulated as Power BI function with operation date as parameter. When calling the function throughout the loop, the current operation date will be passed to the new function to retrieve the APC data from that day.
 
-To create the function you can start with a blank query by selecting _Blank Query_ from the _New Source_ ribbon.
+To create the function please hit the _Edit Queries_ button in the ribbon bar. Now you can start by selecting _Blank Query_ from the _New Source_ ribbon.
 
 ![Blank Query](https://github.com/iris-GmbH/ioa-rest-api-bi/blob/master/img/blankquery.jpg)
 
