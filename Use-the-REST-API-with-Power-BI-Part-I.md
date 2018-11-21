@@ -111,17 +111,17 @@ Here is a full list about how the columns are mapped to Power BI data types. Thi
 | version | _Text_      |
 | VEHICLES.VEHICLE.operator | _Text_ |
 | VEHICLES.VEHICLE.time | _Date/Time/Timezone_  |
-| VEHICLES.VEHICLE.stops.stop.type | _Decimal Number_ |
+| VEHICLES.VEHICLE.stops.stop.type | _Whole Number_ |
 | VEHICLES.VEHICLE.stops.stop.timeStart | _Date/Time/Timezone_ |
 | VEHICLES.VEHICLE.stops.stop.timeStop | _Date/Time/Timezone_ |
 | VEHICLES.VEHICLE.stops.stop.lon | _Text_ |
 | VEHICLES.VEHICLE.stops.stop.lat | _Text_ |
 | VEHICLES.VEHICLE.stops.stop.id | _Text_ |
 | VEHICLES.VEHICLE.stops.stop.VehicleId | _Text_ |
-| VEHICLES.VEHICLE.stops.stop.apcData.apc.door | _Decimal Number_ |
-| VEHICLES.VEHICLE.stops.stop.apcData.apc.catId | _Decimal Number_ |
-| VEHICLES.VEHICLE.stops.stop.apcData.apc.in | _Decimal Number_ |
-| VEHICLES.VEHICLE.stops.stop.apcData.apc.out | _Decimal Number_ |
+| VEHICLES.VEHICLE.stops.stop.apcData.apc.door | _Whole Number_ |
+| VEHICLES.VEHICLE.stops.stop.apcData.apc.catId | _Whole Number_ |
+| VEHICLES.VEHICLE.stops.stop.apcData.apc.in | _Whole Number_ |
+| VEHICLES.VEHICLE.stops.stop.apcData.apc.out | _Whole Number_ |
 
 ## Finish Data Shaping
 
